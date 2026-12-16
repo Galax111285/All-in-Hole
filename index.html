@@ -1,330 +1,227 @@
 ```html
 <!DOCTYPE html>
 <html lang="fr">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>ALL IN HOLE - Arcade Games</title>
-
+    <title>ALL IN HOLE</title>
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-    <!-- BARRE DE NAVIGATION -->
-    <header>
-
-        <div class="logo">
-            <span class="logo-icon">🎮</span>
-            ALL IN HOLE
-        </div>
-
-        <nav>
-            <a href="#accueil">ACCUEIL</a>
-            <a href="#jeux">LES JEUX</a>
-            <a href="#apropos">À PROPOS</a>
-        </nav>
-
-    </header>
-
-
-    <!-- PAGE D'ACCUEIL -->
-    <section class="hero" id="accueil">
-
-        <div class="hero-content">
-
-            <p class="petit-titre">BIENVENUE DANS L'ARCADE</p>
-
-            <h1>
-                ALL IN <span>HOLE</span>
-            </h1>
-
-            <p class="description">
-                Entre dans l'univers All In Hole !
-                Découvre nos jeux, relève des défis
-                et bats tous les records.
-            </p>
-
-            <a href="#jeux" class="bouton-principal">
-                DÉCOUVRIR LES JEUX ▶
-            </a>
-
-        </div>
-
-        <div class="hero-decoration">
-            <div class="pixel-block">?</div>
-            <div class="pixel-block">!</div>
-            <div class="pixel-block">★</div>
-        </div>
-
-    </section>
-
-
-    <!-- SECTION DES JEUX -->
-    <section class="games-section" id="jeux">
-
-        <div class="section-title">
-
-            <p class="petit-titre">CHOISIS TON DÉFI</p>
-
-            <h2>NOS JEUX</h2>
-
-            <p>11 jeux. Des défis. Une seule question : es-tu prêt ?</p>
-
-        </div>
-
-
-        <!-- GRILLE DES 11 JEUX -->
-        <div class="games-grid">
-
-
-            <!-- JEU 01 -->
-            <article class="game-card">
-
-                <div class="game-image runner">🐔</div>
-
-                <div class="game-info">
-
-                    <span class="game-number">JEU 01</span>
-
-                    <h3>RED CHICKEN REDEMPTION II</h3>
-
-                    <p>Pars à l'aventure avec ton poulet !</p>
-
-                    <a href="jeux/runner/index.html" class="bouton-jeu">
-                        JOUER ▶
-                    </a>
-
-                </div>
-
-            </article>
-
-
-            <!-- JEU 02 -->
-            <article class="game-card">
-
-                <div class="game-image tower">🧱</div>
-
-                <div class="game-info">
-
-                    <span class="game-number">JEU 02</span>
-
-                    <h3>TOWER STACK</h3>
-
-                    <p>Empile les blocs et construis la plus grande tour !</p>
-
-                    <a href="jeux/tower%20stack/index.html" class="bouton-jeu">
-                        JOUER ▶
-                    </a>
-
-                </div>
-
-            </article>
-
-
-            <!-- JEU 03 -->
-            <article class="game-card">
-
-                <div class="game-image candles">🕯️</div>
-
-                <div class="game-info">
-
-                    <span class="game-number">JEU 03</span>
-
-                    <h3>DUEL DE BOUGIE</h3>
-
-                    <p>Éteins la bougie de ton adversaire !</p>
-
-                    <a href="jeux/jeu%20bougie/index.html" class="bouton-jeu">
-                        JOUER ▶
-                    </a>
-
-                </div>
-
-            </article>
-
-
-            <!-- JEU 04 -->
-            <article class="game-card">
-
-                <div class="game-image chess">♟️</div>
-
-                <div class="game-info">
-
-                    <span class="game-number">JEU 04</span>
-
-                    <h3>ÉCHECS VS BOT</h3>
-
-                    <p>Affronte l'ordinateur aux échecs.</p>
-
-                    <a href="jeux/echec/index.html" class="bouton-jeu">
-                        JOUER ▶
-                    </a>
-
-                </div>
-
-            </article>
-
-
-            <!-- JEU 05 -->
-            <article class="game-card">
-
-                <div class="game-image memory">💡</div>
-
-                <div class="game-info">
-
-                    <span class="game-number">JEU 05</span>
-
-                    <h3>LOOK FOR THE LIGHT</h3>
-
-                    <p>Pars à la recherche de la lumière !</p>
-
-                    <a href="jeux/light/index.html" class="bouton-jeu">
-                        JOUER ▶
-                    </a>
-
-                </div>
-
-            </article>
-
-
-            <!-- JEU 06 -->
-            <article class="game-card">
-
-                <div class="game-image puzzle">🧠</div>
-
-                <div class="game-info">
-
-                    <span class="game-number">JEU 06</span>
-
-                    <h3>BRAIN BOMB</h3>
-
-                    <p>Fais travailler tes méninges et relève les défis.</p>
-
-                    <a href="jeux/brain/index.html" class="bouton-jeu">
-                        JOUER ▶
-                    </a>
-
-                </div>
-
-            </article>
-
-
-            <!-- JEU 07 -->
-            <article class="game-card">
-
-                <div class="game-image candles">🥧</div>
-
-                <div class="game-info">
-
-                    <span class="game-number">JEU 07</span>
-
-                    <h3>PIE OR DIE</h3>
-
-                    <p>Un défi complètement déjanté !</p>
-
-                    <a href="jeux/pie/index.html" class="bouton-jeu">
-                        JOUER ▶
-                    </a>
-
-                </div>
-
-            </article>
-
-
-            <!-- JEU 08 -->
-            <article class="game-card">
-
-                <div class="game-image runner">🧗</div>
-
-                <div class="game-info">
-
-                    <span class="game-number">JEU 08</span>
-
-                    <h3>LES ÉCLAIREURS DU MUR</h3>
-
-                    <p>Pars explorer et franchis les obstacles.</p>
-
-                    <a href="jeux/eclaireurs/index.html" class="bouton-jeu">
-                        JOUER ▶
-                    </a>
-
-                </div>
-
-            </article>
-
-
-            <!-- JEU 09 -->
-            <article class="game-card">
-
-                <div class="game-image tower">⛰️</div>
-
-                <div class="game-info">
-
-                    <span class="game-number">JEU 09</span>
-
-                    <h3>DUO CLIMB</h3>
-
-                    <p>Grimpez ensemble et relevez le défi à deux !</p>
-
-                    <a href="jeux/duo/index.html" class="bouton-jeu">
-                        JOUER ▶
-                    </a>
-
-                </div>
-
-            </article>
-
-
-            <!-- JEU 10 -->
-            <article class="game-card">
-
-                <div class="game-image chess">🧲</div>
-
-                <div class="game-info">
-
-                    <span class="game-number">JEU 10</span>
-
-                    <h3>MAGNETIC MAD</h3>
-
-                    <p>Joue avec les forces magnétiques.</p>
-
-                    <a href="jeux/magnetic%20mad/magnetic_madness.html" class="bouton-jeu">
-                        JOUER ▶
-                    </a>
-
-                </div>
-
-            </article>
-
-
-            <!-- JEU 11 -->
-            <article class="game-card">
-
-                <div class="game-image reaction">⚽</div>
-
-                <div class="game-info">
-
-                    <span class="game-number">JEU 11</span>
-
-                    <h3>KYLLIAN MRATÉ</h3>
-
-                    <p>Le pire jeu de foot de tous les temps !</p>
-
-                    <a href="jeux/mrate/index.html" class="bouton-jeu">
-                        JOUER ▶
-                    </a>
-
-                </div>
-
-            </article>
-
-
-        </div>
-
-    </section>
-
-
-    <!-- SECTION À PRO
+<header>
+    <div class="logo">ALL IN HOLE<span>.</span></div>
+
+    <nav>
+        <a href="#accueil">ACCUEIL</a>
+        <a href="#jeux">LES JEUX</a>
+        <a href="#apropos">À PROPOS</a>
+    </nav>
+</header>
+
+<section class="hero" id="accueil">
+    <div class="hero-content">
+        <span class="petit-titre">BIENVENUE DANS NOTRE UNIVERS</span>
+
+        <h1>ALL IN <span>HOLE</span></h1>
+
+        <p class="description">
+            Découvre notre collection de mini-jeux.
+            Défie tes amis, bats tes records et amuse-toi !
+        </p>
+
+        <a href="#jeux" class="bouton-principal">DÉCOUVRIR LES JEUX</a>
+    </div>
+
+    <div class="hero-decoration">
+        <div class="pixel-block">★</div>
+        <div class="pixel-block">⚡</div>
+        <div class="pixel-block">🎮</div>
+    </div>
+</section>
+
+<section class="games-section" id="jeux">
+
+    <div class="section-title">
+        <span>NOTRE COLLECTION</span>
+        <h2>CHOISIS TON JEU</h2>
+        <p>14 jeux à découvrir. Lequel vas-tu essayer ?</p>
+    </div>
+
+    <div class="games-grid">
+
+        <!-- JEU 01 -->
+        <article class="game-card">
+            <div class="game-image runner">🐔</div>
+            <div class="game-info">
+                <span class="game-number">JEU 01</span>
+                <h3>RED CHICKEN REDEMPTION II</h3>
+                <p>Pars à l'aventure avec ton poulet !</p>
+                <a href="jeux/runner/index.html" class="bouton-jeu">JOUER</a>
+            </div>
+        </article>
+
+        <!-- JEU 02 -->
+        <article class="game-card">
+            <div class="game-image tower">🧱</div>
+            <div class="game-info">
+                <span class="game-number">JEU 02</span>
+                <h3>TOWER STACK</h3>
+                <p>Empile les blocs et construis la plus haute tour.</p>
+                <a href="jeux/tower%20stack/index.html" class="bouton-jeu">JOUER</a>
+            </div>
+        </article>
+
+        <!-- JEU 03 -->
+        <article class="game-card">
+            <div class="game-image candles">🕯️</div>
+            <div class="game-info">
+                <span class="game-number">JEU 03</span>
+                <h3>DUEL DE BOUGIE</h3>
+                <p>Éteins la bougie de ton adversaire le plus vite possible.</p>
+                <a href="jeux/jeu%20bougie/index.html" class="bouton-jeu">JOUER</a>
+            </div>
+        </article>
+
+        <!-- JEU 04 -->
+        <article class="game-card">
+            <div class="game-image chess">♟️</div>
+            <div class="game-info">
+                <span class="game-number">JEU 04</span>
+                <h3>ÉCHECS VS BOT</h3>
+                <p>Affronte l'ordinateur dans une partie d'échecs.</p>
+                <a href="jeux/echec/index.html" class="bouton-jeu">JOUER</a>
+            </div>
+        </article>
+
+        <!-- JEU 05 -->
+        <article class="game-card">
+            <div class="game-image light">💡</div>
+            <div class="game-info">
+                <span class="game-number">JEU 05</span>
+                <h3>LOOK FOR THE LIGHT</h3>
+                <p>Retrouve la lumière et relève le défi.</p>
+                <a href="jeux/Look%20For%20The%20Light/LFL/index.html" class="bouton-jeu">JOUER</a>
+            </div>
+        </article>
+
+        <!-- JEU 06 -->
+        <article class="game-card">
+            <div class="game-image memory">🧠</div>
+            <div class="game-info">
+                <span class="game-number">JEU 06</span>
+                <h3>BRAIN BOMB</h3>
+                <p>Fais travailler ton cerveau et teste tes capacités.</p>
+                <a href="jeux/brain%20bomb/index.html" class="bouton-jeu">JOUER</a>
+            </div>
+        </article>
+
+        <!-- JEU 07 -->
+        <article class="game-card">
+            <div class="game-image pie">🥧</div>
+            <div class="game-info">
+                <span class="game-number">JEU 07</span>
+                <h3>PIE OR DIE</h3>
+                <p>Un jeu plein de surprises. Seras-tu assez rapide ?</p>
+                <a href="jeux/Pie%20or%20Die/index.html" class="bouton-jeu">JOUER</a>
+            </div>
+        </article>
+
+        <!-- JEU 08 -->
+        <article class="game-card">
+            <div class="game-image puzzle">🧩</div>
+            <div class="game-info">
+                <span class="game-number">JEU 08</span>
+                <h3>LES ÉCLAIREURS DU MUR</h3>
+                <p>Explore, réfléchis et trouve ton chemin.</p>
+                <a href="jeux/Eclaireurs_du_Mur/Eclaireurs_du_Mur/Eclaireurs_du_Mur_CODE_COMPLET%20-%20Copie%20(2).html" class="bouton-jeu">JOUER</a>
+            </div>
+        </article>
+
+        <!-- JEU 09 -->
+        <article class="game-card">
+            <div class="game-image duo">🧗</div>
+            <div class="game-info">
+                <span class="game-number">JEU 09</span>
+                <h3>DUO CLIMB</h3>
+                <p>Fais équipe et grimpe jusqu'au sommet.</p>
+                <a href="jeux/Duo%20Climb/index.html" class="bouton-jeu">JOUER</a>
+            </div>
+        </article>
+
+        <!-- JEU 10 -->
+        <article class="game-card">
+            <div class="game-image magnetic">🧲</div>
+            <div class="game-info">
+                <span class="game-number">JEU 10</span>
+                <h3>MAGNETIC MAD</h3>
+                <p>Utilise les forces magnétiques pour avancer.</p>
+                <a href="jeux/magnetic%20mad/magnetic_madness.html" class="bouton-jeu">JOUER</a>
+            </div>
+        </article>
+
+        <!-- JEU 11 -->
+        <article class="game-card">
+            <div class="game-image mrate">🎯</div>
+            <div class="game-info">
+                <span class="game-number">JEU 11</span>
+                <h3>KYLLIAN MRATÉ</h3>
+                <p>Relève le défi et tente de battre ton record.</p>
+                <a href="jeux/Kyllian%20Mrat%C3%A9/index%20.html" class="bouton-jeu">JOUER</a>
+            </div>
+        </article>
+
+        <!-- JEU 12 -->
+        <article class="game-card">
+            <div class="game-image egg">🥚</div>
+            <div class="game-info">
+                <span class="game-number">JEU 12</span>
+                <h3>THE LAST OF EGG</h3>
+                <p>Pars dans une aventure pleine de dangers.</p>
+                <a href="jeux/The_Last_Of_Egg/index.html" class="bouton-jeu">JOUER</a>
+            </div>
+        </article>
+
+        <!-- JEU 13 -->
+        <article class="game-card">
+            <div class="game-image cooked">🍳</div>
+            <div class="game-info">
+                <span class="game-number">JEU 13</span>
+                <h3>HYPER COOKED</h3>
+                <p>Prépare-toi à cuisiner sous pression !</p>
+                <a href="jeux/Hyper%20Cooked/index.html" class="bouton-jeu">JOUER</a>
+            </div>
+        </article>
+
+        <!-- JEU 14 -->
+        <article class="game-card">
+            <div class="game-image neon">⚡</div>
+            <div class="game-info">
+                <span class="game-number">JEU 14</span>
+                <h3>NEON RUSH</h3>
+                <p>Plonge dans un univers néon et relève le défi !</p>
+                <a href="jeux/Neon_Rush/index.html" class="bouton-jeu">JOUER</a>
+            </div>
+        </article>
+
+    </div>
+</section>
+
+<section class="about" id="apropos">
+    <span>QUI SOMMES-NOUS ?</span>
+    <h2>À PROPOS DE ALL IN HOLE</h2>
+    <p>
+        ALL IN HOLE est un site regroupant une collection de jeux
+        créés pour s'amuser, relever des défis et partager de bons moments.
+    </p>
+</section>
+
+<footer>
+    <div class="logo">ALL IN HOLE<span>.</span></div>
+    <p>© 2026 ALL IN HOLE — Tous droits réservés.</p>
+</footer>
+
+</body>
+</html>
+```

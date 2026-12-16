@@ -1,46 +1,44 @@
-
-/* =====================================
-   ALL IN HOLE - STYLE GÉNÉRAL
-===================================== */
+```css
+/* ===== RÉGLAGES GÉNÉRAUX ===== */
 
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-}
-
-html {
     scroll-behavior: smooth;
 }
 
 body {
-    background-color: #000000;
+    background: #101010;
     color: white;
-    font-family: "Courier New", monospace;
+    font-family: Georgia, serif;
 }
 
-/* =====================================
-   BARRE DE NAVIGATION
-===================================== */
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* ===== HEADER ===== */
 
 header {
-    background: #000000;
-    border-bottom: 4px solid #FE5F55;
+    min-height: 85px;
+    background: #171717;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 22px 8%;
+    padding: 20px 8%;
+    border-bottom: 2px solid #FE5F55;
 }
 
 .logo {
-    color: #FE5F55;
-    font-size: 23px;
+    font-size: 27px;
     font-weight: bold;
-    letter-spacing: 3px;
+    letter-spacing: 2px;
 }
 
-.logo-icon {
-    font-size: 25px;
+.logo span {
+    color: #FE5F55;
 }
 
 nav {
@@ -49,29 +47,26 @@ nav {
 }
 
 nav a {
-    color: white;
-    text-decoration: none;
-    font-size: 12px;
+    font-size: 13px;
     font-weight: bold;
-    transition: 0.2s;
+    transition: color 0.3s;
 }
 
 nav a:hover {
     color: #FE5F55;
 }
 
-/* =====================================
-   ACCUEIL
-===================================== */
+/* ===== HERO ===== */
 
 .hero {
-    min-height: 390px;
-    background: linear-gradient(135deg, #885053, #351d20, #000000);
+    min-height: 430px;
+    background: linear-gradient(120deg, #55282c, #885053);
+    padding: 80px 10%;
     display: flex;
-    align-items: center;
     justify-content: space-between;
-    padding: 65px 10%;
-    border-bottom: 5px solid #FE5F55;
+    align-items: center;
+    gap: 40px;
+    border-bottom: 4px solid #FE5F55;
 }
 
 .hero-content {
@@ -79,19 +74,16 @@ nav a:hover {
 }
 
 .petit-titre {
-    color: #FE5F55;
-    font-size: 12px;
+    color: #ffaaa4;
+    font-size: 13px;
+    letter-spacing: 4px;
     font-weight: bold;
-    letter-spacing: 3px;
-    margin-bottom: 20px;
 }
 
 .hero h1 {
-    font-size: clamp(42px, 7vw, 75px);
-    font-weight: 900;
-    letter-spacing: 5px;
-    margin-bottom: 20px;
-    text-shadow: 5px 5px 0 #000000;
+    font-size: clamp(50px, 8vw, 85px);
+    margin: 20px 0;
+    letter-spacing: 4px;
 }
 
 .hero h1 span {
@@ -100,364 +92,339 @@ nav a:hover {
 
 .description {
     color: #eeeeee;
-    font-size: 15px;
-    line-height: 1.8;
+    font-size: 18px;
+    line-height: 1.7;
+    max-width: 550px;
     margin-bottom: 30px;
 }
-
-/* =====================================
-   BOUTON PRINCIPAL
-===================================== */
 
 .bouton-principal {
     display: inline-block;
     background: #FE5F55;
-    color: black;
-    padding: 17px 25px;
-    text-decoration: none;
+    color: white;
+    padding: 16px 25px;
     font-weight: bold;
-    font-size: 13px;
-    border: 3px solid black;
-    box-shadow: 5px 5px 0 black;
-    transition: 0.2s;
+    letter-spacing: 1px;
+    transition: 0.3s;
 }
 
 .bouton-principal:hover {
-    transform: translate(3px, 3px);
-    box-shadow: 2px 2px 0 black;
     background: white;
+    color: #885053;
+    transform: translateY(-3px);
 }
-
-/* =====================================
-   DÉCORATIONS PIXEL
-===================================== */
 
 .hero-decoration {
     display: flex;
     gap: 15px;
-    transform: rotate(-8deg);
+    flex-wrap: wrap;
+    justify-content: center;
 }
 
 .pixel-block {
-    width: 75px;
-    height: 75px;
+    width: 85px;
+    height: 85px;
     background: #FE5F55;
-    color: black;
-    border: 5px solid black;
     display: flex;
-    align-items: center;
     justify-content: center;
+    align-items: center;
     font-size: 35px;
-    font-weight: bold;
-    box-shadow: 7px 7px 0 black;
+    box-shadow: 8px 8px 0 #542b2e;
+    transform: rotate(-5deg);
 }
 
 .pixel-block:nth-child(2) {
-    background: #885053;
-    color: white;
-    transform: translateY(-30px);
+    background: #272727;
+    transform: rotate(7deg);
 }
 
 .pixel-block:nth-child(3) {
-    background: white;
-    transform: translateY(15px);
+    background: #d94a43;
+    transform: rotate(-8deg);
 }
 
-/* =====================================
-   SECTION DES JEUX
-===================================== */
+/* ===== SECTION JEUX ===== */
 
 .games-section {
-    padding: 75px 8%;
-    background: #111111;
+    padding: 85px 8%;
 }
 
 .section-title {
     text-align: center;
-    margin-bottom: 45px;
+    margin-bottom: 55px;
 }
 
-.section-title h2 {
+.section-title span,
+.about span {
     color: #FE5F55;
-    font-size: 35px;
-    letter-spacing: 4px;
-    margin-bottom: 15px;
-    text-shadow: 3px 3px 0 #885053;
-}
-
-.section-title > p:last-child {
-    color: #aaaaaa;
     font-size: 13px;
+    letter-spacing: 4px;
+    font-weight: bold;
 }
 
-/* =====================================
-   GRILLE DES 11 JEUX
-===================================== */
+.section-title h2,
+.about h2 {
+    font-size: 38px;
+    margin: 15px 0;
+}
+
+.section-title p {
+    color: #bbbbbb;
+    font-size: 16px;
+}
 
 .games-grid {
     display: grid;
-
-    /* 3 cartes par ligne */
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 30px;
-    max-width: 1200px;
-    margin: 0 auto;
 }
 
-/* Chaque carte occupe 2 colonnes sur 6 */
-.game-card {
-    grid-column: span 2;
-}
-
-/* Centrer les deux dernières cartes */
-.game-card:nth-child(10) {
-    grid-column: 2 / span 2;
-}
-
-.game-card:nth-child(11) {
-    grid-column: 4 / span 2;
-}
-
-/* =====================================
-   CARTES DES JEUX
-===================================== */
+/* ===== CARTES DES JEUX ===== */
 
 .game-card {
-    background: #885053;
-    border: 4px solid #000000;
-    box-shadow: 6px 6px 0 #FE5F55;
+    background: #1b1b1b;
+    border: 2px solid #542e30;
+    box-shadow: 5px 5px 0 #351d1e;
+    transition: transform 0.3s, box-shadow 0.3s;
     overflow: hidden;
     display: flex;
     flex-direction: column;
-    transition: 0.2s;
-    min-width: 0;
 }
 
 .game-card:hover {
-    transform: translateY(-8px);
-    border-color: #FE5F55;
-    box-shadow: 8px 8px 0 white;
+    transform: translateY(-7px);
+    box-shadow: 8px 10px 0 #FE5F55;
 }
-
-/* =====================================
-   IMAGES / ILLUSTRATIONS
-===================================== */
 
 .game-image {
-    height: 155px;
+    height: 175px;
     display: flex;
-    align-items: center;
     justify-content: center;
+    align-items: center;
     font-size: 65px;
-    border-bottom: 4px solid black;
-    image-rendering: pixelated;
+    background: #292929;
 }
-
-/* Couleurs de la palette du site */
-
-.runner,
-.reaction {
-    background: #FE5F55;
-}
-
-.chess,
-.tower {
-    background: #000000;
-}
-
-.candles,
-.memory {
-    background: #885053;
-}
-
-.puzzle {
-    background: #65383c;
-}
-
-/* =====================================
-   INFORMATIONS DES JEUX
-===================================== */
 
 .game-info {
-    padding: 20px;
+    padding: 23px;
     display: flex;
     flex-direction: column;
     flex: 1;
 }
 
 .game-number {
-    color: #ffb0aa;
-    font-size: 10px;
+    color: #FE5F55;
+    font-size: 12px;
+    letter-spacing: 3px;
     font-weight: bold;
-    letter-spacing: 2px;
 }
 
 .game-info h3 {
-    font-size: 16px;
-    margin-top: 12px;
-    margin-bottom: 12px;
-    color: white;
-    line-height: 1.4;
+    font-size: 19px;
+    margin: 13px 0;
+    min-height: 45px;
 }
 
 .game-info p {
-    color: #eeeeee;
-    font-size: 11px;
-    line-height: 1.8;
-    min-height: 60px;
+    color: #bbbbbb;
+    line-height: 1.5;
+    font-size: 14px;
+    margin-bottom: 22px;
+    flex: 1;
 }
-
-/* =====================================
-   BOUTONS JOUER
-===================================== */
 
 .bouton-jeu {
     display: block;
     text-align: center;
     background: #FE5F55;
-    color: black;
+    color: white;
     padding: 13px;
-    margin-top: auto;
-    text-decoration: none;
-    font-size: 12px;
     font-weight: bold;
-    border: 3px solid black;
-    transition: 0.2s;
+    letter-spacing: 2px;
+    transition: 0.3s;
 }
 
 .bouton-jeu:hover {
     background: white;
-    transform: scale(1.04);
+    color: #885053;
 }
 
-/* =====================================
-   SECTION À PROPOS
-===================================== */
+/* ===== COULEURS DES JEUX ===== */
+
+.runner {
+    background: linear-gradient(135deg, #52352a, #a15a38);
+}
+
+.tower {
+    background: linear-gradient(135deg, #343434, #777777);
+}
+
+.candles {
+    background: linear-gradient(135deg, #3c2525, #a34a37);
+}
+
+.chess {
+    background: linear-gradient(135deg, #202020, #575757);
+}
+
+.light {
+    background: linear-gradient(135deg, #171c37, #e0b84c);
+}
+
+.memory {
+    background: linear-gradient(135deg, #25234c, #6351a1);
+}
+
+.pie {
+    background: linear-gradient(135deg, #492c26, #b56b4a);
+}
+
+.puzzle {
+    background: linear-gradient(135deg, #23443b, #5b9b77);
+}
+
+.duo {
+    background: linear-gradient(135deg, #292e51, #637bb7);
+}
+
+.magnetic {
+    background: linear-gradient(135deg, #262a3d, #4a77b5);
+}
+
+.mrate {
+    background: linear-gradient(135deg, #4a2929, #bd5656);
+}
+
+.egg {
+    background: linear-gradient(135deg, #41413b, #a3a078);
+}
+
+.cooked {
+    background: linear-gradient(135deg, #5a2925, #d77a39);
+}
+
+/* ===== NEON RUSH ===== */
+
+.neon {
+    background: linear-gradient(135deg, #12002b, #5b00a5, #00eaff);
+    color: white;
+    font-size: 65px;
+    text-shadow:
+        0 0 10px #00eaff,
+        0 0 20px #00eaff,
+        0 0 35px #ff00ff;
+}
+
+/* ===== À PROPOS ===== */
 
 .about {
-    background: #885053;
+    background: #1b1b1b;
+    padding: 75px 10%;
     text-align: center;
-    padding: 65px 15%;
-    border-top: 4px solid #FE5F55;
-    border-bottom: 4px solid #FE5F55;
+    border-top: 2px solid #542e30;
 }
 
 .about h2 {
-    font-size: 27px;
-    margin-bottom: 20px;
+    margin-top: 18px;
 }
 
-.about p:last-child {
-    color: #eeeeee;
-    font-size: 13px;
-    line-height: 2;
+.about p {
+    color: #bbbbbb;
+    max-width: 700px;
+    margin: 20px auto 0;
+    line-height: 1.8;
 }
 
-/* =====================================
-   PIED DE PAGE
-===================================== */
+/* ===== FOOTER ===== */
 
 footer {
-    background: black;
-    padding: 30px;
-    display: flex;
-    justify-content: space-between;
-    color: #aaaaaa;
-    font-size: 11px;
-    letter-spacing: 2px;
+    background: #111111;
+    padding: 35px 8%;
+    text-align: center;
+    border-top: 2px solid #FE5F55;
 }
 
-/* =====================================
-   TABLETTES
-===================================== */
+footer p {
+    color: #888888;
+    font-size: 13px;
+    margin-top: 15px;
+}
 
-@media (max-width: 900px) {
+/* ===== TABLETTES ===== */
 
-    .hero-decoration {
-        display: none;
-    }
-
+@media (max-width: 950px) {
     .games-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
-    .game-card,
-    .game-card:nth-child(10),
-    .game-card:nth-child(11) {
-        grid-column: auto;
-    }
-
-    .game-card:nth-child(11) {
-        grid-column: 1 / -1;
-        width: 50%;
-        justify-self: center;
+    .hero {
+        padding: 65px 7%;
     }
 }
 
-/* =====================================
-   TÉLÉPHONES
-===================================== */
+/* ===== TÉLÉPHONES ===== */
 
 @media (max-width: 600px) {
-
     header {
         flex-direction: column;
         gap: 20px;
-        padding: 20px;
+        padding: 22px 15px;
     }
 
     nav {
         gap: 15px;
+        flex-wrap: wrap;
+        justify-content: center;
     }
 
     nav a {
-        font-size: 10px;
+        font-size: 11px;
     }
 
     .hero {
-        padding: 55px 25px;
         text-align: center;
+        flex-direction: column;
+        padding: 55px 20px;
     }
 
     .hero h1 {
-        font-size: 40px;
+        font-size: 48px;
     }
 
     .description {
-        font-size: 12px;
+        font-size: 16px;
+    }
+
+    .hero-decoration {
+        margin-top: 20px;
+    }
+
+    .pixel-block {
+        width: 65px;
+        height: 65px;
+        font-size: 27px;
     }
 
     .games-section {
-        padding: 50px 20px;
+        padding: 55px 18px;
     }
 
-    .section-title h2 {
-        font-size: 25px;
+    .section-title h2,
+    .about h2 {
+        font-size: 28px;
     }
 
     .games-grid {
         grid-template-columns: 1fr;
+        gap: 25px;
     }
 
-    .game-card,
-    .game-card:nth-child(10),
-    .game-card:nth-child(11) {
-        grid-column: auto;
-        width: 100%;
+    .game-info h3 {
+        min-height: auto;
     }
 
     .about {
-        padding: 50px 25px;
-    }
-
-    .about h2 {
-        font-size: 21px;
-    }
-
-    footer {
-        flex-direction: column;
-        gap: 15px;
-        text-align: center;
+        padding: 55px 20px;
     }
 }
+```
