@@ -1,0 +1,61 @@
+
+body {
+  background: #20283d;
+  color: white;
+  font-family: Arial, sans-serif;
+  text-align: center;
+}
+
+h1 {
+  color: #ffd447;
+  font-size: 40px;
+}
+
+h2 {
+  font-size: 22px;
+}
+
+.joueurs {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  margin: 20px;
+}
+
+.joueur {
+  width: 220px;
+  padding: 10px;
+  border-radius: 12px;
+}
+
+.bleu {
+  background: #245caa;
+}
+
+.rouge {
+  background: #b83245;
+}
+
+canvas {
+  display: block;
+  margin: 20px auto;
+  background: #e8f4ff;
+  border: 5px solid white;
+  border-radius: 12px;
+  max-width: 95%;
+}
+
+button {
+  background: #ffd447;
+  color: #20283d;
+  border: none;
+  padding: 15px 30px;
+  font-size: 20px;
+  font-weight: bold;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #ffbd35;
+}

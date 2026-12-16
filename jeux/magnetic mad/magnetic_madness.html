@@ -1,0 +1,98 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Magnetic Madness</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">MULTIPLAYER MAGNETIC ARENA</p>
+        <h1>MAGNETIC <span>MADNESS</span></h1>
+      </div>
+      <div class="top-chip"><span class="live-dot"></span> 02:30</div>
+    </header>
+
+    <section id="menu" class="panel menu-panel">
+      <div class="menu-glow"></div>
+      <p class="eyebrow">PRÉPARE-TOI AU COMBAT</p>
+      <h2>Entre dans l'arène<span class="accent">.</span></h2>
+      <p class="muted">Maîtrise les forces magnétiques, attire les blocs vers ta base et domine les autres équipes.</p>
+
+      <label for="playerName">TON PSEUDO</label>
+      <input id="playerName" maxlength="12" placeholder="Joueur" value="Joueur">
+
+      <div class="menu-actions">
+        <button id="createBtn" class="primary">CRÉER UNE PARTIE <span>→</span></button>
+        <div class="join-row">
+          <input id="roomCode" maxlength="5" placeholder="CODE DE SALLE">
+          <button id="joinBtn">REJOINDRE</button>
+        </div>
+      </div>
+
+      <p id="status" class="status">Crée une partie ou rejoins une salle.</p>
+
+      <div class="instructions">
+        <h3>COMMANDES</h3>
+        <div class="instruction-grid">
+          <span><kbd>ZQSD</kbd> / <kbd>WASD</kbd><small>Déplacement</small></span>
+          <span><kbd>SOURIS</kbd><small>Direction du magnétisme</small></span>
+          <span><kbd>E</kbd><small>Changer de polarité</small></span>
+          <span><kbd>ESPACE</kbd><small>Impulsion magnétique</small></span>
+        </div>
+      </div>
+    </section>
+
+    <section id="game" class="game-layout" style="display:none">
+      <div class="game-topline panel">
+        <div><small>SALLE</small><strong id="roomDisplay">-----</strong></div>
+        <div><small>ÉQUIPE</small><strong id="playerTeam">BLEU</strong></div>
+        <div class="timer-wrap"><small>TEMPS RESTANT</small><strong id="timer">2:30</strong></div>
+      </div>
+
+      <div class="panel arena-panel">
+        <div class="arena-heading">
+          <div>
+            <p class="eyebrow">ZONE DE COMBAT</p>
+            <h2>L'arène</h2>
+            <p id="eventName" class="muted">Aucun événement</p>
+          </div>
+          <div id="announcement" class="announcement" aria-live="polite"></div>
+        </div>
+        <div id="arenaContainer" class="arena-container">
+          <canvas id="arena" width="900" height="900"></canvas>
+        </div>
+      </div>
+
+      <div class="panel hud-panel">
+        <div class="hud-block">
+          <div class="hud-label"><span>ÉNERGIE</span><strong id="energyText">100 / 100</strong></div>
+          <div class="bar"><div id="energyBar" class="bar-fill energy-fill"></div></div>
+        </div>
+        <div class="hud-block">
+          <div class="hud-label"><span>PROGRESSION</span><strong id="cooldownText">Impulsion prête</strong></div>
+          <div class="bar"><div id="progressBar" class="bar-fill progress-fill"></div></div>
+        </div>
+        <div id="scoreBoard" class="scoreboard"></div>
+      </div>
+    </section>
+
+    <section id="endScreen" class="end-screen" style="display:none">
+      <div class="panel end-card">
+        <p class="eyebrow">FIN DE LA PARTIE</p>
+        <h2 id="winnerText">Équipe gagnante !</h2>
+        <p id="finalScores" class="muted"></p>
+        <button class="primary" onclick="location.reload()">RETOUR AU MENU</button>
+      </div>
+    </section>
+
+    <footer>MAGNETIC MADNESS <span>·</span> CONTROL THE FORCE</footer>
+  </main>
+</body>
+</html>

@@ -1,0 +1,40 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Duel de bougies</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <h1>DUEL DE BOUGIES 🕯️</h1>
+
+  <h2>Qui éteindra la bougie de l'autre en premier ?</h2>
+
+  <div class="joueurs">
+    <div class="joueur bleu">
+      <h2>JOUEUR 1</h2>
+      <p>Touche A</p>
+      <p id="vie1">Flamme : 100%</p>
+    </div>
+
+    <div class="joueur rouge">
+      <h2>JOUEUR 2</h2>
+      <p>Touche L</p>
+      <p id="vie2">Flamme : 100%</p>
+    </div>
+  </div>
+
+  <canvas id="jeu" width="800" height="400"></canvas>
+
+  <h2 id="message">Appuyez sur A et L pour commencer !</h2>
+
+  <button id="rejouer">RECOMMENCER</button>
+
+  <script src="script.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,27 @@
+  /* Le fond et le texte de la page */ 
+
+body { 
+
+  background: #ffffffe6; 
+
+  color: rgb(142, 141, 141); 
+
+  font-family: Arial, sans-serif; 
+
+  text-align: center; 
+
+} 
+
+  
+
+/* La zone de jeu */ 
+
+canvas { 
+
+  background: #67c5cc; 
+
+  border: 10px solid #000000; 
+
+  border-radius: 8px;
+
+}
