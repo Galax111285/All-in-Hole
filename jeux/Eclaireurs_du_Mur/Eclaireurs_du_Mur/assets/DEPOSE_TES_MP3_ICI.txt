@@ -1,0 +1,6 @@
+Place tes deux fichiers MP3 dans ce dossier (sans changer leurs noms) :
+1. ai_test-lx27ombre-du-mistere-243350.mp3  -> musique d'ambiance, répétée en boucle.
+2. ordsonny-monster-footstep-162883.mp3    -> bruit de pas joué ponctuellement quand un titan est proche.
+
+Le jeu s'ouvre en lançant index.html dans un navigateur. La musique démarre après avoir cliqué sur « Partir en mission » (règle d'autorisation audio du navigateur).
+Le son de pas n'est pas en boucle : il est relancé par intervalles lorsque le joueur est à proximité d'un titan.

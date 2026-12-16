@@ -1,0 +1,908 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DUO CLIMB 3.1</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:wght@400;700;900&display=swap');
+
+:root {
+  --blue:#47baff;
+  --orange:#ff9e43;
+  --bg:#10131b;
+}
+
+* { box-sizing:border-box; }
+
+body {
+  margin:0;
+  background:var(--bg);
+  color:white;
+  font-family:'DM Sans',Arial,sans-serif;
+  text-align:center;
+}
+
+/* ACCUEIL */
+
+#home {
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  position:relative;
+  overflow:hidden;
+  background:radial-gradient(ellipse,#34475c,#10131b 75%);
+}
+
+.home-wall {
+  position:absolute;
+  inset:0;
+  background-image:radial-gradient(#ffffff19 2px,transparent 3px);
+  background-size:34px 34px;
+}
+
+.home-content {
+  z-index:2;
+  position:relative;
+  padding:35px;
+}
+
+.eyebrow {
+  letter-spacing:7px;
+  color:#b5c5d5;
+  font-size:12px;
+  font-weight:bold;
+}
+
+.logo {
+  font-family:'Anton',Impact,sans-serif;
+  font-size:clamp(65px,13vw,120px);
+  margin:15px 0;
+  line-height:1;
+  text-shadow:5px 7px 0 #0008;
+}
+
+.logo span { color:#ffb34f; }
+
+.subtitle {
+  letter-spacing:3px;
+  color:#c4cfda;
+  font-size:13px;
+  margin-bottom:35px;
+}
+
+.decor-hold {
+  position:absolute;
+  width:70px;
+  height:43px;
+  border-radius:45% 55% 40% 60%;
+  transform:rotate(var(--r));
+  box-shadow:inset -8px -8px 0 #0004,0 8px 12px #0005;
+  animation:float 4s infinite ease-in-out;
+}
+
+.decor-hold.blue { background:#329bd3; }
+.decor-hold.yellow { background:#e5b34e; }
+.decor-hold.red { background:#b94e45; }
+
+@keyframes float {
+  50% { margin-top:-12px; }
+}
+
+.menu-button {
+  position:relative;
+  border:0;
+  padding:16px 30px;
+  min-width:190px;
+  border-radius:12px;
+  background:#e7b957;
+  color:#24201a;
+  font-weight:900;
+  cursor:pointer;
+  box-shadow:0 6px 0 #8e6d32;
+  transition:.22s;
+}
+
+.menu-button:hover {
+  transform:scale(1.09) translateY(-4px);
+  background:#ffda7c;
+  box-shadow:0 10px 0 #8e6d32,0 0 30px #f4c65b66;
+}
+
+.secondary {
+  background:#e8edf2;
+  box-shadow:0 6px 0 #9aa8b4;
+}
+
+.secondary:hover {
+  background:white;
+  box-shadow:0 10px 0 #9aa8b4,0 0 30px #ffffff55;
+}
+
+.home-buttons {
+  display:flex;
+  justify-content:center;
+  gap:18px;
+  flex-wrap:wrap;
+}
+
+.chalk {
+  position:absolute;
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:white;
+  left:50%;
+  top:50%;
+  opacity:0;
+  pointer-events:none;
+}
+
+.menu-button:hover .chalk {
+  animation:chalk .65s ease-out forwards;
+}
+
+.chalk:nth-child(1){--x:-50px;--y:-35px}
+.chalk:nth-child(2){--x:45px;--y:-40px}
+.chalk:nth-child(3){--x:65px;--y:15px}
+.chalk:nth-child(4){--x:-60px;--y:20px}
+.chalk:nth-child(5){--x:0px;--y:-60px}
+.chalk:nth-child(6){--x:25px;--y:45px}
+.chalk:nth-child(7){--x:-25px;--y:50px}
+
+@keyframes chalk {
+  30%{opacity:.9}
+  100%{opacity:0;transform:translate(var(--x),var(--y)) scale(2)}
+}
+
+/* JEU */
+
+#game-screen {
+  display:none;
+  min-height:100vh;
+  padding:12px;
+}
+
+.topbar {
+  max-width:850px;
+  margin:auto;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+}
+
+.small-logo {
+  font-family:'Anton',Impact,sans-serif;
+  font-size:28px;
+}
+
+.timer-box {
+  background:#242c38;
+  border:1px solid #536274;
+  border-radius:12px;
+  padding:7px 25px;
+}
+
+.timer {
+  font-family:'Anton',Impact,sans-serif;
+  font-size:32px;
+  color:#ffca64;
+}
+
+.timer.danger { color:#ff5555; }
+
+.exit-button {
+  border:1px solid #596574;
+  background:#222b38;
+  color:white;
+  padding:10px 15px;
+  border-radius:9px;
+  cursor:pointer;
+}
+
+.scoreboard {
+  max-width:850px;
+  margin:15px auto;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+}
+
+.score-card {
+  background:#222b38;
+  padding:12px;
+  border-radius:12px;
+  border-bottom:4px solid;
+}
+
+.p1 { border-color:var(--blue); }
+.p2 { border-color:var(--orange); }
+
+.score-number {
+  font-family:'Anton',Impact,sans-serif;
+  font-size:30px;
+}
+
+#arena {
+  width:min(96vw,850px);
+  height:min(68vh,590px);
+  min-height:380px;
+  margin:auto;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  overflow:hidden;
+  border:4px solid #647080;
+  border-radius:14px;
+  background:#39495b;
+}
+
+.zone {
+  position:relative;
+  overflow:hidden;
+  background:
+    radial-gradient(circle,#ffffff15 2px,transparent 3px);
+  background-size:28px 28px;
+}
+
+.zone:first-child {
+  border-right:3px dashed #ffffff55;
+}
+
+.zone-title {
+  position:absolute;
+  top:10px;
+  width:100%;
+  font-size:11px;
+  letter-spacing:3px;
+  opacity:.65;
+  z-index:8;
+  pointer-events:none;
+}
+
+/* CONTENEUR DU PARCOURS */
+
+.holds-layer {
+  position:absolute;
+  inset:0;
+  will-change:transform;
+}
+
+.hold {
+  position:absolute;
+  width:42px;
+  height:29px;
+  border-radius:45% 55% 38% 62%;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  transform:translate(-50%,-50%);
+  font-size:13px;
+  font-weight:900;
+  color:#20232a;
+  background:#e5bf69;
+  box-shadow:inset -5px -5px 0 #0003,0 4px 0 #9d7c3d;
+  z-index:2;
+}
+
+.hold.done {
+  background:#65dba0;
+  box-shadow:inset -5px -5px 0 #0002,0 4px 0 #31855c;
+}
+
+.hold.red {
+  background:#bd4d46;
+  color:white;
+  box-shadow:inset -5px -5px 0 #0004,0 4px 0 #7b2925;
+}
+
+.hold.moving:not(.red) {
+  animation:glow 1s infinite alternate;
+}
+
+@keyframes glow {
+  to { filter:brightness(1.4); }
+}
+
+.climber {
+  position:absolute;
+  left:50%;
+  top:77%;
+  width:33px;
+  height:45px;
+  border-radius:15px 15px 7px 7px;
+  transform:translate(-50%,-50%);
+  z-index:6;
+  transition:top .25s,left .25s;
+}
+
+.climber::before {
+  content:'';
+  position:absolute;
+  width:20px;
+  height:20px;
+  background:#ffdfb4;
+  border-radius:50%;
+  top:-18px;
+  left:7px;
+}
+
+.climber::after {
+  content:'';
+  position:absolute;
+  width:44px;
+  height:7px;
+  border-radius:8px;
+  background:#26313c;
+  left:-5px;
+  bottom:-5px;
+}
+
+#climber1 { background:var(--blue); }
+#climber2 { background:var(--orange); }
+
+.jump {
+  animation:jump .35s ease;
+}
+
+@keyframes jump {
+  40% { margin-top:-65px; }
+}
+
+#status {
+  min-height:35px;
+  margin:12px;
+  font-weight:900;
+}
+
+.help {
+  color:#9daebf;
+  font-size:12px;
+  line-height:1.8;
+}
+
+/* FIN */
+
+#result {
+  display:none;
+  position:fixed;
+  inset:0;
+  z-index:30;
+  background:#0c111bdf;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+}
+
+.result-box {
+  background:#222d3a;
+  border:2px solid #65758a;
+  border-radius:22px;
+  padding:35px 25px;
+  width:min(95%,430px);
+}
+
+.result-box h2 {
+  font-family:'Anton',Impact,sans-serif;
+  font-size:42px;
+}
+
+@media(max-width:500px) {
+  .hold { width:35px;height:26px; }
+  .topbar { flex-wrap:wrap;justify-content:center; }
+  #arena { height:60vh; }
+}
+</style>
+</head>
+
+<body>
+
+<section id="home">
+
+  <div class="home-wall"></div>
+
+  <div class="decor-hold blue" style="top:15%;left:10%;--r:25deg"></div>
+  <div class="decor-hold yellow" style="top:35%;left:4%;--r:-20deg"></div>
+  <div class="decor-hold red" style="top:70%;left:12%;--r:35deg"></div>
+  <div class="decor-hold yellow" style="top:18%;right:12%;--r:-15deg"></div>
+  <div class="decor-hold blue" style="top:52%;right:5%;--r:20deg"></div>
+  <div class="decor-hold red" style="top:78%;right:13%;--r:-30deg"></div>
+
+  <div class="home-content">
+
+    <div class="eyebrow">LE DUEL VERTICAL</div>
+
+    <h1 class="logo">DUO <span>CLIMB</span></h1>
+
+    <div class="subtitle">
+      DEUX JOUEURS · UN MUR · 30 SECONDES
+    </div>
+
+    <div class="home-buttons">
+
+      <button class="menu-button" onclick="startGame()">
+        <i class="chalk"></i><i class="chalk"></i>
+        <i class="chalk"></i><i class="chalk"></i>
+        <i class="chalk"></i><i class="chalk"></i>
+        <i class="chalk"></i>
+        JOUER
+      </button>
+
+      <button class="menu-button secondary" onclick="showRules()">
+        <i class="chalk"></i><i class="chalk"></i>
+        <i class="chalk"></i><i class="chalk"></i>
+        <i class="chalk"></i><i class="chalk"></i>
+        <i class="chalk"></i>
+        COMMENT JOUER ?
+      </button>
+
+    </div>
+  </div>
+</section>
+
+
+<section id="game-screen">
+
+  <div class="topbar">
+    <div class="small-logo">DUO CLIMB</div>
+
+    <div class="timer-box">
+      <div style="font-size:10px;letter-spacing:3px">TEMPS RESTANT</div>
+      <div class="timer" id="timer">30</div>
+    </div>
+
+    <button class="exit-button" onclick="goHome()">QUITTER</button>
+  </div>
+
+  <div class="scoreboard">
+    <div class="score-card p1">
+      JOUEUR 1
+      <div class="score-number" id="score1">0 m</div>
+    </div>
+
+    <div class="score-card p2">
+      JOUEUR 2
+      <div class="score-number" id="score2">0 m</div>
+    </div>
+  </div>
+
+  <div id="arena">
+
+    <div class="zone" id="zone1">
+      <div class="zone-title">PARCOURS BLEU</div>
+      <div class="holds-layer" id="layer1"></div>
+      <div class="climber" id="climber1"></div>
+    </div>
+
+    <div class="zone" id="zone2">
+      <div class="zone-title">PARCOURS ORANGE</div>
+      <div class="holds-layer" id="layer2"></div>
+      <div class="climber" id="climber2"></div>
+    </div>
+
+  </div>
+
+  <div id="status">PRÊTS À GRIMPER ?</div>
+
+  <div class="help">
+    JOUEUR 1 : Q W E A S D Z X C<br>
+    JOUEUR 2 : U I O J K L M , .<br>
+    JAUNE = GRIMPER · ROUGE = SAUTER · MAUVAISE TOUCHE = CHUTE
+  </div>
+
+</section>
+
+
+<div id="result">
+  <div class="result-box">
+    <div style="font-size:45px">🏆</div>
+    <h2 id="winner">VICTOIRE !</h2>
+    <p>LE CHRONO EST TERMINÉ</p>
+    <div id="finalScore" style="font-size:25px;margin:20px"></div>
+    <button class="menu-button" onclick="startGame()">REJOUER</button>
+    <br><br>
+    <button class="exit-button" onclick="goHome()">MENU PRINCIPAL</button>
+  </div>
+</div>
+
+
+<script>
+/* CONFIGURATION */
+
+const DURATION = 30;
+const CHANGE_INTERVAL = 3000;
+
+const KEYS = [
+  ["q","w","e","a","s","d","z","x","c"],
+  ["u","i","o","j","k","l","m",",","."]
+];
+
+const ROW_HEIGHT = 105;
+const VIEW_HEIGHT = 590;
+const START_Y = 530;
+
+let players = [];
+let rows = [];
+let running = false;
+let timeLeft = 30;
+let clockInterval;
+let keyInterval;
+let camera = [0,0];
+let generated = 0;
+
+
+/* OUTILS */
+
+function random(arr) {
+  return arr[Math.floor(Math.random()*arr.length)];
+}
+
+function shuffle(arr) {
+  return [...arr].sort(()=>Math.random()-.5);
+}
+
+function showRules() {
+  alert(
+    "DUO CLIMB\n\n"+
+    "JOUEUR 1 : Q W E A S D Z X C\n"+
+    "JOUEUR 2 : U I O J K L M , .\n\n"+
+    "JAUNE : grimper.\n"+
+    "ROUGE : sauter.\n"+
+    "Mauvaise touche : chute au départ.\n"+
+    "Certaines prises changent toutes les 3 secondes.\n"+
+    "Le plus haut après 30 secondes gagne !"
+  );
+}
+
+
+/* JOUEURS */
+
+function createPlayers() {
+  players = [
+    {
+      score:0,
+      keys:KEYS[0],
+      layer:document.getElementById("layer1"),
+      climber:document.getElementById("climber1")
+    },
+    {
+      score:0,
+      keys:KEYS[1],
+      layer:document.getElementById("layer2"),
+      climber:document.getElementById("climber2")
+    }
+  ];
+}
+
+
+/* GENERATION DES RANGÉES */
+
+function createRow(index) {
+
+  // Les rangées alternent entre plusieurs positions.
+  // Une prise par rangée, jamais regroupée.
+  const positions = [20,80,40,65,30,75,50,25,70,45];
+
+  const x = positions[index % positions.length];
+
+  const red = Math.random() < 0.22;
+  const moving = !red && Math.random() < 0.35;
+
+  const row = {
+    index:index,
+    x:x,
+    y:START_Y - index*ROW_HEIGHT,
+    red:red,
+    moving:moving,
+    keys:[
+      random(KEYS[0]),
+      random(KEYS[1])
+    ],
+    done:[false,false],
+    elements:[]
+  };
+
+  rows.push(row);
+
+  players.forEach((p,playerIndex)=>{
+
+    const el = document.createElement("div");
+
+    el.className = "hold";
+
+    if(red) el.classList.add("red");
+    if(moving) el.classList.add("moving");
+
+    el.textContent = row.keys[playerIndex];
+
+    // Positionnement dans une vraie coordonnée verticale
+    el.style.left = x + "%";
+    el.style.top = row.y + "px";
+
+    p.layer.appendChild(el);
+
+    row.elements.push(el);
+  });
+
+}
+
+
+/* CREATION DU PARCOURS */
+
+function generateInitialWall() {
+
+  rows = [];
+  generated = 0;
+
+  players.forEach(p => {
+    p.layer.innerHTML = "";
+  });
+
+  // On crée 20 rangées réparties sur toute la hauteur
+  for(let i=0;i<20;i++) {
+    createRow(generated++);
+  }
+}
+
+
+/* AJOUT INFINI */
+
+function generateMoreRows() {
+
+  const maxScore = Math.max(
+    players[0].score,
+    players[1].score
+  );
+
+  while(generated < maxScore + 20) {
+    createRow(generated++);
+  }
+
+}
+
+
+/* CAMERA INDIVIDUELLE */
+
+function updatePlayers() {
+
+  players.forEach((p,index)=>{
+
+    document.getElementById("score"+(index+1))
+      .textContent = p.score + " m";
+
+    const offset = p.score * ROW_HEIGHT;
+
+    // Chaque joueur possède sa propre caméra
+    p.layer.style.transform =
+      "translateY(" + offset + "px)";
+
+  });
+
+  generateMoreRows();
+}
+
+
+/* DEMARRAGE */
+
+function startGame() {
+
+  stopGame();
+
+  document.getElementById("home").style.display = "none";
+  document.getElementById("game-screen").style.display = "block";
+  document.getElementById("result").style.display = "none";
+
+  createPlayers();
+
+  players.forEach(p=>{
+    p.score = 0;
+    p.layer.style.transform = "translateY(0px)";
+  });
+
+  timeLeft = DURATION;
+  camera = [0,0];
+
+  generateInitialWall();
+
+  running = true;
+
+  updatePlayers();
+
+  document.getElementById("status").textContent =
+    "C'EST PARTI !";
+
+  updateTimer();
+
+  clockInterval = setInterval(()=>{
+    if(!running) return;
+
+    timeLeft--;
+    updateTimer();
+
+    if(timeLeft <= 0) endGame();
+
+  },1000);
+
+  keyInterval = setInterval(changeKeys,CHANGE_INTERVAL);
+}
+
+
+/* CHANGEMENT DES TOUCHES */
+
+function changeKeys() {
+
+  if(!running) return;
+
+  rows.forEach(row=>{
+
+    if(!row.moving || row.red) return;
+
+    players.forEach((p,index)=>{
+
+      if(row.done[index]) return;
+
+      row.keys[index] = random(p.keys);
+      row.elements[index].textContent = row.keys[index];
+
+    });
+
+  });
+
+}
+
+
+/* GESTION DES TOUCHES */
+
+function handleKey(key) {
+
+  if(!running) return;
+
+  key = key.toLowerCase();
+
+  players.forEach((p,index)=>{
+
+    if(!p.keys.includes(key)) return;
+
+    const row = rows[p.score];
+
+    if(!row) return;
+
+    if(key !== row.keys[index]) {
+      fall(index);
+      return;
+    }
+
+    if(row.red) {
+
+      p.climber.classList.remove("jump");
+      void p.climber.offsetWidth;
+      p.climber.classList.add("jump");
+
+      document.getElementById("status").textContent =
+        "🦘 JOUEUR "+(index+1)+" SAUTE !";
+
+    } else {
+
+      document.getElementById("status").textContent =
+        "✓ JOUEUR "+(index+1)+" GRIMPE !";
+
+    }
+
+    row.done[index] = true;
+    row.elements[index].classList.add("done");
+
+    p.score++;
+
+    updatePlayers();
+
+  });
+
+}
+
+
+/* CHUTE */
+
+function fall(index) {
+
+  const p = players[index];
+
+  p.score = 0;
+
+  p.layer.style.transition = "none";
+  p.layer.style.transform = "translateY(0px)";
+
+  requestAnimationFrame(()=>{
+    p.layer.style.transition = "transform .3s";
+  });
+
+  document.getElementById("status").textContent =
+    "💥 JOUEUR "+(index+1)+" TOMBE !";
+
+  updatePlayers();
+}
+
+
+/* CHRONO */
+
+function updateTimer() {
+
+  const timer = document.getElementById("timer");
+
+  timer.textContent = timeLeft;
+  timer.classList.toggle("danger",timeLeft<=10);
+
+}
+
+
+/* FIN */
+
+function endGame() {
+
+  if(!running) return;
+
+  running = false;
+  stopGame();
+
+  const s1 = players[0].score;
+  const s2 = players[1].score;
+
+  let winner = "ÉGALITÉ !";
+
+  if(s1>s2) winner = "JOUEUR 1 GAGNE !";
+  if(s2>s1) winner = "JOUEUR 2 GAGNE !";
+
+  document.getElementById("winner").textContent = winner;
+
+  document.getElementById("finalScore").textContent =
+    s1+" m  —  "+s2+" m";
+
+  document.getElementById("result").style.display = "flex";
+
+}
+
+
+/* NETTOYAGE */
+
+function stopGame() {
+
+  clearInterval(clockInterval);
+  clearInterval(keyInterval);
+
+  running = false;
+
+}
+
+function goHome() {
+
+  stopGame();
+
+  document.getElementById("game-screen").style.display = "none";
+  document.getElementById("result").style.display = "none";
+  document.getElementById("home").style.display = "flex";
+
+}
+
+
+/* CLAVIER */
+
+document.addEventListener("keydown",event=>{
+
+  if(event.repeat) return;
+
+  const key = event.key.toLowerCase();
+
+  if(KEYS.some(group=>group.includes(key))) {
+    event.preventDefault();
+  }
+
+  handleKey(key);
+
+});
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,52 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BRAIN BOMB - Quiz Challenge</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <main class="container">
+    <section id="menu" class="screen">
+      <h1>BRAIN <span>BOMB</span></h1>
+      <p class="subtitle">10 SECONDS TO THINK</p>
+      <p class="description">Le quiz où chaque seconde compte.</p>
+      <button id="startBtn">COMMENCER</button>
+    </section>
+
+    <section id="game" class="screen hidden">
+      <div class="topbar">
+        <div> SCORE : <span id="score">0</span></div>
+        <div>QUESTION : <span id="round">1</span></div>
+      </div>
+
+      <div class="timer-container">
+        <div id="timer">10</div>
+        <div class="timer-label">SECONDES RESTANTES</div>
+      </div>
+
+      <div class="question-card">
+        <div id="category">CULTURE GÉNÉRALE</div>
+        <h2 id="question">Chargement...</h2>
+        <div id="answers" class="answers"></div>
+        <p id="feedback"></p>
+      </div>
+
+      <p class="warning">Une mauvaise réponse ne réinitialise pas le chrono !</p>
+    </section>
+
+    <section id="end" class="screen hidden">
+      <h1>FIN DE PARTIE</h1>
+      <p class="description">Le temps est écoulé !</p>
+      <h2>TON SCORE : <span id="finalScore">0</span></h2>
+      <button id="restartBtn">REJOUER</button>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

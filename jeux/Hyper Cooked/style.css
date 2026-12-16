@@ -1,0 +1,247 @@
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: 22px;
+  background:
+    radial-gradient(circle at 15% 10%, #27365d 0, transparent 35%),
+    radial-gradient(circle at 90% 90%, #492c50 0, transparent 35%),
+    #111522;
+  color: #fff;
+  font-family: system-ui, Arial, sans-serif;
+}
+
+.game-shell {
+  width: min(1120px, 100%);
+  margin: auto;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 15px;
+}
+
+.eyebrow {
+  margin: 0 0 4px;
+  color: #ffcb70;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 3px;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(24px, 4vw, 38px);
+  letter-spacing: 1px;
+}
+
+.top-stats {
+  display: flex;
+  gap: 10px;
+}
+
+.stat {
+  min-width: 90px;
+  padding: 10px 14px;
+  border: 1px solid #ffffff20;
+  border-radius: 14px;
+  background: #20283a;
+  text-align: center;
+}
+
+.stat span {
+  display: block;
+  color: #aab6d0;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.stat strong {
+  display: block;
+  margin-top: 3px;
+  font-size: 22px;
+}
+
+.helpbar {
+  display: flex;
+  justify-content: space-around;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 12px;
+  padding: 12px;
+  border: 1px solid #ffffff18;
+  border-radius: 12px;
+  background: #20283a;
+  color: #dce5fa;
+  font-size: 13px;
+}
+
+.p1 { color: #62c5ff; }
+.p2 { color: #ff9a63; }
+
+.canvas-wrap {
+  position: relative;
+  overflow: hidden;
+  border: 3px solid #ffffff20;
+  border-radius: 18px;
+  background: #263b39;
+  box-shadow: 0 20px 60px #0007;
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  touch-action: none;
+}
+
+.toast {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: 90%;
+  padding: 9px 16px;
+  border: 1px solid #ffffff30;
+  border-radius: 30px;
+  background: #151b2ddd;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 800;
+  text-align: center;
+  pointer-events: none;
+  transition: opacity .25s;
+}
+
+.bottom {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 14px;
+  margin-top: 14px;
+}
+
+.orders-panel,
+.players-panel {
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid #ffffff18;
+  border-radius: 15px;
+  background: #20283a;
+}
+
+.bottom h2 {
+  margin: 0 0 12px;
+  font-size: 15px;
+}
+
+.order-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.order-card {
+  flex: 1 1 135px;
+  padding: 10px;
+  border: 1px solid #ffffff20;
+  border-radius: 11px;
+  background: #151d2d;
+}
+
+.order-card strong {
+  display: block;
+  margin-bottom: 5px;
+}
+
+.order-card small {
+  color: #bdc9df;
+  line-height: 1.5;
+}
+
+.order-card .reward {
+  display: block;
+  margin-top: 7px;
+  color: #ffcf69;
+  font-weight: 900;
+}
+
+.players-panel p {
+  margin: 9px 0;
+  font-size: 14px;
+}
+
+.hint {
+  color: #aab6d0;
+  font-size: 12px !important;
+  line-height: 1.5;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: grid;
+  place-items: center;
+  background: #101522dd;
+  backdrop-filter: blur(7px);
+}
+
+.hidden {
+  display: none;
+}
+
+.end-card {
+  width: min(380px, 90%);
+  padding: 30px;
+  border: 1px solid #ffffff30;
+  border-radius: 22px;
+  background: #252e43;
+  text-align: center;
+  box-shadow: 0 20px 60px #0008;
+}
+
+.end-emoji {
+  font-size: 55px;
+}
+
+.end-card h2 {
+  margin: 10px 0;
+  font-size: 27px;
+}
+
+.end-card p {
+  color: #c5d0e6;
+  line-height: 1.5;
+}
+
+button {
+  margin-top: 15px;
+  padding: 13px 22px;
+  border: 0;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #ffbd59, #ff795c);
+  color: #281b17;
+  font-weight: 1000;
+  cursor: pointer;
+}
+
+button:hover {
+  filter: brightness(1.1);
+  transform: translateY(-1px);
+}
+
+@media (max-width: 700px) {
+  body { padding: 10px; }
+  .topbar { align-items: flex-start; flex-direction: column; }
+  .top-stats { width: 100%; }
+  .stat { flex: 1; min-width: 0; }
+  .bottom { grid-template-columns: 1fr; }
+  .helpbar { justify-content: flex-start; }
+}

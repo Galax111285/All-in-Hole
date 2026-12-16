@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>THE LAST OF EGG</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="menu" class="screen">
+    <div class="menu-sky"></div>
+    <div class="menu-content">
+      <div class="eyebrow">UN PETIT ŒUF DANS UN MONDE IMMENSE</div>
+      <h1>THE LAST<br><span>OF EGG</span></h1>
+      <p class="subtitle">LA FIN DU MONDE. LE DÉBUT DES PROBLÈMES.</p>
+      <div class="egg-buttons">
+        <button class="egg-button" id="playBtn"><span class="egg-shell"><i></i></span><b>JOUER</b></button>
+        <button class="egg-button" id="controlsBtn"><span class="egg-shell"><i></i></span><b>COMMANDES</b></button>
+      </div>
+      <p class="tiny-note">Clique sur les œufs. Mais doucement.</p>
+    </div>
+    <div class="menu-ground"></div>
+    <div id="controlsPanel" class="controls-panel hidden">
+      <button id="closeControls" class="close-btn">×</button>
+      <h2>COMMENT SURVIVRE ?</h2>
+      <p><kbd>←</kbd> <kbd>→</kbd> ou <kbd>A</kbd> <kbd>D</kbd> : marcher</p>
+      <p><kbd>ESPACE</kbd> : sauter / maintenir pour léviter</p>
+      <p><kbd>R</kbd> : recommencer le niveau</p>
+      <p class="warning">Attention : tomber sur la tête, c'est la coquille.</p>
+    </div>
+  </div>
+
+  <main id="gameScreen" class="hidden">
+    <header class="hud">
+      <div class="hud-title">THE LAST OF EGG <span>— CHAPITRE 01</span></div>
+      <div class="hud-right"><span id="status">EN ROUTE</span><button id="backBtn">MENU</button></div>
+    </header>
+    <div class="game-wrap">
+      <canvas id="game" width="960" height="540" aria-label="Jeu de plateforme The Last of Egg"></canvas>
+      <div id="message" class="message hidden"></div>
+    </div>
+    <div class="game-help">← → / A D : bouger <b>·</b> ESPACE : sauter et flotter <b>·</b> R : recommencer</div>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>

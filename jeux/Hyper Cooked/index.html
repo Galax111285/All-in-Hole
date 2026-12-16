@@ -1,0 +1,58 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kitchen Chaos - Coop</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="game-shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">CUISINE COOPÉRATIVE</p>
+        <h1>🍳 KITCHEN CHAOS</h1>
+      </div>
+      <div class="top-stats">
+        <div class="stat"><span>⏱️ TEMPS</span><strong id="timer">03:00</strong></div>
+        <div class="stat"><span>⭐ SCORE</span><strong id="score">0</strong></div>
+        <div class="stat"><span>📦 COMMANDES</span><strong id="orders">0</strong></div>
+      </div>
+    </header>
+
+    <section class="helpbar">
+      <div><b class="p1">JOUEUR 1</b> Z Q S D : bouger · E : interagir</div>
+      <div><b class="p2">JOUEUR 2</b> Flèches : bouger · Entrée : interagir</div>
+    </section>
+
+    <div class="canvas-wrap">
+      <canvas id="game" width="1000" height="650"></canvas>
+      <div id="toast" class="toast">Préparez vos premières commandes !</div>
+    </div>
+
+    <section class="bottom">
+      <div class="orders-panel">
+        <h2>📋 COMMANDES</h2>
+        <div id="orderList" class="order-list"></div>
+      </div>
+      <div class="players-panel">
+        <h2>👨‍🍳 VOTRE ÉQUIPE</h2>
+        <p id="p1Status"><b class="p1">Joueur 1 :</b> mains vides</p>
+        <p id="p2Status"><b class="p2">Joueur 2 :</b> mains vides</p>
+        <p class="hint">Approchez-vous d'une station et appuyez sur votre touche d'action.</p>
+      </div>
+    </section>
+
+    <section id="endScreen" class="overlay hidden">
+      <div class="end-card">
+        <div class="end-emoji">🏆</div>
+        <h2 id="endTitle">Service terminé !</h2>
+        <p id="endMessage"></p>
+        <button id="restartBtn">RECOMMENCER</button>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

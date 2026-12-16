@@ -1,0 +1,139 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pie or Die</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="grain"></div>
+
+  <main id="app">
+    <!-- MENU PRINCIPAL -->
+    <section id="menu-screen" class="screen active">
+      <div class="notebook">
+        <p class="tiny-note">DOSSIER CONFIDENTIEL — NE PAS LIRE À VOIX HAUTE</p>
+        <h1>PIE OR DIE</h1>
+        <p class="subtitle">Une part de tarte. Une séance. Des conséquences.</p>
+
+        <div class="scribble">MANGE. SOURIS. NE POSE PAS DE QUESTIONS.</div>
+
+        <div class="menu-buttons">
+          <button data-action="start">Commencer la séance</button>
+          <button data-action="how">Comment survivre ?</button>
+          <button data-action="credits">Les responsables</button>
+        </div>
+
+        <p class="handwritten">* Mr. P vous attend. Il n'aime pas attendre.</p>
+        <p class="tiny-note bottom-note">ÉDITION LIMITÉE — PATIENCE NON INCLUSE</p>
+      </div>
+    </section>
+
+    <!-- AIDE -->
+    <section id="how-screen" class="screen">
+      <div class="paper-panel">
+        <h2>COMMENT JOUER</h2>
+        <p>Bienvenue dans le cabinet de Mr. P.</p>
+        <p>Il va te poser des questions. Tu devras choisir parmi trois réponses.</p>
+        <ul>
+          <li>Les bonnes réponses te rapportent des points.</li>
+          <li>Les mauvaises réponses font baisser la patience de Mr. P.</li>
+          <li>Mr. P est extrêmement susceptible. Vraiment.</li>
+          <li>Des événements spéciaux et des easter eggs peuvent apparaître.</li>
+          <li>La séance continue indéfiniment : il y a toujours une autre question.</li>
+        </ul>
+        <p class="warning">Attention : Mr. P perd patience très vite. Ne le prends pas personnellement. Lui, si.</p>
+        <button class="back-button" data-action="menu">Retour</button>
+      </div>
+    </section>
+
+    <!-- CRÉDITS -->
+    <section id="credits-screen" class="screen">
+      <div class="paper-panel">
+        <h2>LES RESPONSABLES</h2>
+        <p>Un jeu créé avec beaucoup trop de papier, de café et de mauvaises décisions.</p>
+        <p><strong>Mr. P :</strong> Docteur autoproclamé, spécialiste en tarte et en rancune.</p>
+        <p><strong>Vous :</strong> Patient numéro ???. Votre dossier est déjà très épais.</p>
+        <p><strong>Le grille-pain :</strong> Il sait ce que vous avez fait.</p>
+        <p class="handwritten">Technoblade Never Dies !</p>
+        <button class="back-button" data-action="menu">Retour</button>
+      </div>
+    </section>
+
+    <!-- JEU -->
+    <section id="game-screen" class="screen">
+      <header class="hud">
+        <div class="hud-item">POINTS <strong id="score">0</strong></div>
+        <div class="hud-item">SÉANCE <strong id="round">1</strong></div>
+        <div class="hud-item patience-hud">
+          PATIENCE DE MR. P
+          <div class="patience-track">
+            <div id="patience-fill"></div>
+          </div>
+          <strong id="patience-number">100%</strong>
+        </div>
+      </header>
+
+      <div class="room">
+        <div class="room-label">CABINET DE THÉRAPIE — PORTE VERROUILLÉE (PROBABLEMENT)</div>
+
+        <div class="doctor-area">
+          <div class="doctor" id="doctor">
+            <div class="doctor-head">
+              <div class="hair"></div>
+              <div class="face">
+                <div class="eyebrows"></div>
+                <div class="eyes"><i></i><i></i></div>
+                <div class="nose"></div>
+                <div class="mouth"></div>
+              </div>
+            </div>
+            <div class="doctor-body">
+              <div class="tie"></div>
+              <div class="coat-button"></div>
+            </div>
+          </div>
+          <div class="doctor-name">MR. P</div>
+        </div>
+
+        <div class="dialogue-box">
+          <div class="speaker" id="speaker">MR. P</div>
+          <p id="dialogue">Ah. Vous voilà. Asseyez-vous. Non, pas là. Là, c'est ma chaise.</p>
+          <p id="dialogue-extra" class="dialogue-extra"></p>
+        </div>
+
+        <div class="choices" id="choices">
+          <button class="choice" data-choice="0">Réponse 1</button>
+          <button class="choice" data-choice="1">Réponse 2</button>
+          <button class="choice" data-choice="2">Réponse 3</button>
+        </div>
+
+        <div id="event-message" class="event-message"></div>
+      </div>
+
+      <footer class="game-footer">
+        <span>NE PAS NOURRIR LE DOCTEUR APRÈS MINUIT</span>
+        <button id="leave-button">Quitter la séance</button>
+      </footer>
+    </section>
+
+    <!-- GAME OVER -->
+    <section id="ending-screen" class="screen">
+      <div class="paper-panel ending-panel">
+        <p class="tiny-note">DOSSIER FERMÉ</p>
+        <h2>FIN DE LA SÉANCE.</h2>
+        <p id="ending-text">Mr. P a décidé que cette séance était terminée.</p>
+        <p class="final-score">SCORE FINAL : <strong id="final-score">0</strong></p>
+        <p id="final-comment" class="handwritten"></p>
+        <button data-action="restart">Recommencer</button>
+        <button class="back-button" data-action="menu">Retour au menu</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

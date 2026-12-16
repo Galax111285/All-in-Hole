@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090d1c">
+  <title>NEON RUSH — Arcade</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Neon Rush accueil"><span class="brand-mark">✦</span> NEON<span>RUSH</span></a>
+      <div class="top-actions">
+        <div class="best-pill">RECORD <b id="bestTop">00000</b></div>
+        <button class="sound-btn" id="soundBtn" aria-label="Activer ou couper le son">♫ <span>SON ON</span></button>
+      </div>
+    </header>
+
+    <section class="intro" id="intro">
+      <div class="eyebrow"><i></i> ARCADE • SURVIE • RÉFLEXES</div>
+      <h1>TRACE TA<br><em>PROPRE LÉGENDE.</em></h1>
+      <p>Esquive les drones, récupère les fragments d’énergie et tiens le plus longtemps possible dans l’arène néon.</p>
+      <div class="intro-bottom">
+        <button class="primary-btn" id="startBtn">JOUER <span>↗</span></button>
+        <div class="controls-hint"><span class="key">←</span><span class="key">→</span><span class="key">↑</span><span class="key">↓</span><small>ou ZQSD / WASD</small></div>
+      </div>
+      <div class="hero-orb"><div class="orb-core"></div><div class="orb-ring ring-one"></div><div class="orb-ring ring-two"></div><div class="orb-cross">✧</div></div>
+    </section>
+
+    <section class="game-wrap hidden" id="gameWrap">
+      <div class="hud">
+        <div class="hud-stat"><small>SCORE</small><strong id="score">00000</strong></div>
+        <div class="hud-stat center"><small>NIVEAU</small><strong id="level">01</strong></div>
+        <div class="hud-stat right"><small>ÉNERGIE</small><div class="hearts" id="hearts">◆ ◆ ◆</div></div>
+      </div>
+      <div class="arena-frame">
+        <canvas id="game" width="900" height="560" aria-label="Zone de jeu Neon Rush"></canvas>
+        <div class="overlay hidden" id="pauseOverlay"><div class="overlay-card"><div class="overlay-kicker">PETITE PAUSE</div><h2>À TON RYTHME.</h2><p>La partie est en pause.</p><button class="primary-btn" id="resumeBtn">REPRENDRE ↗</button></div></div>
+        <div class="overlay hidden" id="overOverlay"><div class="overlay-card"><div class="overlay-kicker">FIN DE PARTIE</div><h2 id="endTitle">BIEN JOUÉ !</h2><p>Ton score : <b id="finalScore">0</b></p><p class="record-line" id="recordLine">Nouveau record !</p><button class="primary-btn" id="againBtn">REJOUER ↗</button><button class="text-btn" id="homeBtn">RETOUR AU MENU</button></div></div>
+        <div class="countdown hidden" id="countdown">3</div>
+      </div>
+      <div class="game-footer"><span><i class="live-dot"></i> ARÈNE ACTIVE</span><span>ESPACE : PAUSE</span><span>RAMASSE LES ✦ POUR MARQUER</span></div>
+    </section>
+
+    <footer class="footer"><span>NEON RUSH <b>© 2026</b></span><span>UN JEU DE RÉFLEXES</span></footer>
+  </main>
+  <div class="touch-controls" id="touchControls">
+    <button data-dir="up">▲</button><div><button data-dir="left">◀</button><button data-dir="down">▼</button><button data-dir="right">▶</button></div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>

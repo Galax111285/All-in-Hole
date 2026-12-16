@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LOOK FOR THE LIGHT</title>
+  <link rel="stylesheet" href="Style.css">
+</head>
+<body>
+  <canvas id="game"></canvas>
+
+  <div id="vignette"></div>
+  <div id="grain"></div>
+
+  <header id="hud" class="hidden">
+    <div class="hud-top">
+      <div class="game-name">LOOK FOR THE LIGHT</div>
+      <div id="sector">SECTEUR 01</div>
+    </div>
+
+    <div class="light-panel">
+      <div class="light-label">
+        <span>LUMIÈRE</span>
+        <span id="light-value">10.0 s</span>
+      </div>
+      <div class="light-track">
+        <div id="light-fill"></div>
+      </div>
+      <div id="light-status">RESTEZ SOUS LES LAMPES</div>
+    </div>
+
+    <div id="crosshair"><span></span></div>
+    <div id="interaction-hint">CLIQUEZ POUR VERROUILLER LA SOURIS</div>
+  </header>
+
+  <main id="menu-screen" class="screen">
+    <div class="menu-content">
+      <p class="eyebrow">UNE EXPÉRIENCE DE SURVIE</p>
+      <h1>LOOK FOR<br><span>THE LIGHT</span></h1>
+      <p class="subtitle">La lumière est votre seule protection.</p>
+
+      <div class="menu-buttons">
+        <button class="paint-button selected" id="start-button">
+          <span class="button-indicator">▶</span>
+          <span class="button-label">LANCER</span>
+        </button>
+
+        <button class="paint-button" id="sound-button">
+          <span class="button-indicator">▶</span>
+          <span class="button-label">SON : ACTIVÉ</span>
+        </button>
+      </div>
+
+      <p class="menu-footer">UTILISEZ LA LUMIÈRE POUR SURVIVRE</p>
+    </div>
+  </main>
+
+  <main id="pause-screen" class="screen hidden">
+    <div class="menu-content compact">
+      <p class="eyebrow">PAUSE</p>
+      <h2>PRENEZ UN INSTANT.</h2>
+
+      <div class="menu-buttons">
+        <button class="paint-button selected" id="resume-button">
+          <span class="button-indicator">▶</span>
+          <span class="button-label">REPRENDRE</span>
+        </button>
+
+        <button class="paint-button" id="menu-button">
+          <span class="button-indicator">▶</span>
+          <span class="button-label">MENU PRINCIPAL</span>
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <main id="end-screen" class="screen hidden">
+    <div class="menu-content compact">
+      <p class="eyebrow">SIGNAL PERDU</p>
+      <h2 id="end-title">LA LUMIÈRE S'EST ÉTEINTE.</h2>
+      <p class="subtitle" id="end-message"></p>
+
+      <div class="menu-buttons">
+        <button class="paint-button selected" id="restart-button">
+          <span class="button-indicator">▶</span>
+          <span class="button-label">RECOMMENCER</span>
+        </button>
+
+        <button class="paint-button" id="end-menu-button">
+          <span class="button-indicator">▶</span>
+          <span class="button-label">MENU PRINCIPAL</span>
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <!-- Les deux fichiers MP3 doivent être dans le même dossier que index.html -->
+  <!-- Fichiers audio dans le même dossier que index.html -->
+  <audio id="menu-music" src="dejcomin-synth-chill-beat-music-mix-ambient-electronic-downtempo-dejcoart-433461.mp3" preload="auto" loop></audio>
+  <audio id="game-music" src="23117649-scene-of-murder-7735.mp3" preload="auto" loop></audio>
+  <audio id="click-sound" src="creatorshome-digital-click-357350.mp3" preload="auto"></audio>
+
+  <script src="script.js"></script>
+</body>
+</html>

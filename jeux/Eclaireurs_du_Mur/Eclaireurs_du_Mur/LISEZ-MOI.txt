@@ -1,0 +1,17 @@
+ÉCLAIREURS DU MUR — VERSION ÉTENDUE
+
+1. Décompresse le ZIP.
+2. Glisse tes deux MP3 dans le dossier assets.
+3. Vérifie que les noms correspondent exactement aux noms indiqués dans assets/DEPOSE_TES_MP3_ICI.txt.
+4. Ouvre index.html avec Chrome ou Edge.
+5. Clique sur « Partir en mission ».
+
+Ajouts :
+- Musique d'ambiance en boucle.
+- Son de pas des titans déclenché à proximité, sans boucle automatique.
+- Carte agrandie et quartiers plus variés.
+- Maisons fortifiées inspirées de l'ambiance SNK.
+- Quatre PNJ avec dialogues.
+- Quête secondaire : récupérer 5 pièces pour obtenir 500 points.
+
+Le jeu utilise Three.js depuis un CDN : une connexion Internet est nécessaire au chargement de la bibliothèque.
